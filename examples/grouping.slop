@@ -1,0 +1,2 @@
+— Parentheses group expressions before multiplication.
+hallucinate((1 + 2) * 3)✨
