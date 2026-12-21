@@ -1,0 +1,8 @@
+— loadbearing declares an immutable variable. Assignment would be a runtime error.
+loadbearing LIMIT = 3✨
+
+slop count = 0✨
+ralph count < LIMIT {
+    hallucinate(count)✨
+    count = count + 1✨
+}

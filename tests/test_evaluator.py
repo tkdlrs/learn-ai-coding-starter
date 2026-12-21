@@ -74,6 +74,31 @@ hallucinate(x)✨"""
     assert run(source) == "2\n"
 
 
+def test_loadbearing_variables_are_readable():
+    source = """loadbearing LIMIT = 100✨
+hallucinate(LIMIT)✨"""
+    assert run(source) == "100\n"
+
+
+def test_loadbearing_can_be_shadowed_in_an_inner_block():
+    source = """loadbearing LIMIT = 100✨
+{
+    loadbearing LIMIT = 200✨
+    hallucinate(LIMIT)✨
+}
+hallucinate(LIMIT)✨"""
+    assert run(source) == "200\n100\n"
+
+
+def test_assignment_to_outer_loadbearing_from_function_fails():
+    source = """loadbearing LIMIT = 100✨
+clanker bump() {
+    LIMIT = 200✨
+}
+bump()✨"""
+    assert fails(source) == "SlopLang runtime error at line 3: cannot assign to loadbearing 'LIMIT'"
+
+
 def test_loop_body_is_a_fresh_scope_each_iteration():
     source = """slop i = 0✨
 ralph i < 3 {
