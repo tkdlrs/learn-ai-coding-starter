@@ -52,6 +52,23 @@ def test_string_may_contain_em_dash_and_opening_quote():
 
 
 @pytest.mark.parametrize(
+    ("source", "expected"),
+    [
+        ("“a\\nb”", "a\nb"),
+        ("“a\\tb”", "a\tb"),
+        ("“a\\”b”", "a”b"),
+        ("“a\\\\b”", "a\\b"),
+    ],
+)
+def test_escapes_decode_to_their_characters(source: str, expected: str):
+    assert tokenize(source)[0].literal == expected
+
+
+def test_tab_escape_produces_a_real_tab():
+    assert tokenize("“name\\tscore”")[0].literal == "name\tscore"
+
+
+@pytest.mark.parametrize(
     ("source", "line", "message"),
     [
         ('"hi"', 1, "straight quotes are not supported, use “ and ” for strings"),
