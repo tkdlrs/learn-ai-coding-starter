@@ -1,0 +1,7 @@
+— Functions: double a number.
+clanker double(n) {
+    ship n * 2✨
+}
+
+hallucinate(“13 doubled =”)✨
+hallucinate(double(13))✨
