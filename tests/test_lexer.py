@@ -102,3 +102,10 @@ def test_lexical_errors(source: str, line: int, message: str):
     assert info.value.line == line
     assert info.value.message == message
     assert str(info.value) == f"SlopLang lexical error at line {line}: {message}"
+
+
+def test_comment_newline_advances_line_number():
+    source = "— comment\n;"
+    with pytest.raises(LexicalError) as info:
+        tokenize(source)
+    assert info.value.line == 2

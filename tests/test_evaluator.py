@@ -175,6 +175,12 @@ hallucinate(hallucinate)✨"""
     assert run(source) == "0\n-42\nstr\n✅\n❌\nnil\n<clanker f>\n<clanker hallucinate>\n"
 
 
+def test_hallucinate_accepts_any_number_of_arguments():
+    assert run("hallucinate(“a”, 1, ✅, hallucinate)✨") == "a 1 ✅ <clanker hallucinate>\n"
+    assert run("hallucinate()✨") == "\n"
+    assert run("hallucinate(“only”)✨") == "only\n"
+
+
 def test_tab_escape_prints_a_real_tab():
     assert run("hallucinate(“name\\tscore”)✨") == "name\tscore\n"
 
