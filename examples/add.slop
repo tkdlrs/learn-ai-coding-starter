@@ -1,0 +1,4 @@
+clanker add(left, right) {
+    ship left + right✨
+}
+hallucinate(add(1, 2))✨
