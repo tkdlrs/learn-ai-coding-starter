@@ -27,6 +27,12 @@ uv run ty check
 
 ## Regression tests
 
+Run comparison tests with:
+
+```bash
+uv run pytest tests/test_comparisons.py
+```
+
 Add a regression test under `tests/` whenever you fix a bug: the test should reproduce the failure (fail before the fix, pass after) and cover the specific input that triggered it. Also add or update tests when changing lexer/parser/evaluator behavior or error messages. New `examples/*.slop` files are automatically tested by `tests/test_examples.py`.
 
 ## Language behavior
