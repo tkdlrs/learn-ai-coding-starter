@@ -35,7 +35,7 @@ Recursive-descent parser for SlopLang: turns a token list from `sloperator.lexer
 
 - Node types: expressions `Literal`, `Variable`, `Unary`, `Binary`, `Logical`, `Call`, `Grouping`; statements `Block`, `VarDecl`, `Assign`, `ExprStmt`, `If`, `While`, `Ship`, `FunctionDecl`.
 - Adding or changing a node requires updating AST consumers (notably `sloperator/evaluator/interpreter.py`) and parser tests.
-- `docs/spec.md` is the authoritative grammar and semantics. Note that the parser accepts `!` (`TokenType.BANG`) as a unary operator even though the spec only lists unary `-`; check the spec before relying on or changing this behavior.
+- `docs/spec.md` is the authoritative grammar and semantics. Both unary `-` and `!` (`TokenType.BANG`) are parsed by `unary`.
 
 ## Checks
 
